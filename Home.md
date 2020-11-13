@@ -5,12 +5,11 @@ A light sensor is used to determine when it is opened and closed.
 However also a clock module (DS3231) can be attached to not open the door before a given time.
 This for the summertime to not open it too soon. Early in the morning when there is already light but not many people are awake the preditors are still around...
 But even without that clock module it is possible to work on time via the timer from the arduino.
-Unfortunately this timer is not very acurate and after a couple of days it is already seconds out of sync.
 For this to work, the current time must be provided each time the arduino resets.
 This is not the case with the timer module because it works on its own and it even has a battery to keep the time when power is disconnected.
 So for that timer module the date/time must only be set once.
 
-Two leds also show if the door is (about to) open or closed and also to show if there is an error.
+Two leds also show if the door is (about to) open or close and also to show if there is an error.
 When the door is open, the red led is on. When the door is closed, the green led is on.
 The colors are chosen as such because green means the chickens are safe and red means they are unsafe.
 I chose for a 2-in-one led (with 3 connections)
@@ -26,7 +25,7 @@ Also the leds will not change anymore until the door is opened again.
 Opening the door again can then be done during light or dark.
 In dark, the door will then close again via the motor and when light the door will stay open until it becomes dark.
 
-If there is an error, the red led will blink as many times as the error status and then two seconds off and then blink again.
+If there is an error, the red led will blink as many times as the error status, then once green, then once off and then repeat this.
 
 When power is switched on, the first minute nothing will happen and the system waits for commands you can enter.
 Each time a command is given, the minute starts again. There are commands to manually open and close the door, doing this repeatingly, ... H gives a help screen.
@@ -46,11 +45,11 @@ Make sure that the door is not closed and that there is enough light (daytime) t
 That will make the system setup automatically properly. The ax will turn one way or another and eventually wind up the elastic and close the door.
 To open it, the motor will turn the other way and thus unwind the elastic.
 
-Also when in normal operation commands can still be given. Note that the first minute alot is shown in the output but once in normal operation there is no much logging anymore.
+Also when in normal operation, commands can still be given. Note that the first minute alot is shown in the output but once in normal operation there is no much logging anymore.
 This can be changed by the L command. Again, the H command shows a help screen with all the commands.
 
 Note also that by default de arduino resets when the monitor is started (Ctrl Shift M)
 So you also loose all your variables :-(
-This can be fixed with a condensator between the reset pin and gnd. I have used a 0.47 µF and this works fine.
+This can be fixed with a condensator between the reset pin and gnd. I have used 0.47 µF and this works fine.
 However note that it must be disconnected when a new sketch is uploaded. Otherwise you get an error that it could not upload. I use a small switch to do that.
 
