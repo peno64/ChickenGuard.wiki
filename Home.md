@@ -17,7 +17,7 @@ I chose for a 2-in-one led (with 3 connections)
 A minute or two before the opening/closing the red or green led starts to blink every second to indicate the event is about to happen.
 
 When it is dark and thus the door should be closed, the system checks every second if the magnetic switch still says that the door is closed.
-If not, then it closes the door again. This in case an agressor tries to open the door (by pulling it).
+If not, then it closes the door again. This in case an animal tries to open the door (by pulling it).
 
 If the door is closed manually during the day (for example because the chickens may not enter or exit the henhouse), the system will not run the motor anymore to open or close
 the door until the door is manually opened again. This must of course be done during light when the door is supposed to be open.
